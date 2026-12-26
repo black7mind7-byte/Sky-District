@@ -11,10 +11,14 @@ Sky District for web and Windows. Work on the game was done using Astra 6.3.
 ![Sky District gameplay storyboard](New-Shots.jpg)
 
 ## Gameplay Trailer
-Preview (5 seconds):
+Preview (20 seconds):
 
 
-https://github.com/user-attachments/assets/ee58e535-d976-4550-81d4-bb088c67059b
+
+https://github.com/user-attachments/assets/6a8e41a1-a44c-4185-b3e3-ddb2b757f498
+
+
+<!-- https://github.com/user-attachments/assets/ee58e535-d976-4550-81d4-bb088c67059b -->
 
 
 [Watch the gameplay trailer (1080p)](https://black7mind7-byte.github.io/Sky-District/SkyDistrict_Trailer_1080p.mp4)
