@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d21">
+<meta name="description" content="Choose your pilot, rescue a golden koi and fly from the rooftops to distant galaxies in ten missions. Play with touch or keyboard.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ShotKilled: Sky District</title>
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="stylesheet" href="./screen.css?build=150">
+<link rel="stylesheet" href="./lobby.css?build=150-pilot">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="wing" viewBox="0 0 48 48"><path d="M4 13L21 21L28 4L26 21L45 13L24 39L8 31L20 31Z" fill="currentColor"/></symbol>
+<symbol id="glide" viewBox="0 0 56 56"><path d="M5 20L22 26L28 12L34 26L51 20L35 36L28 44L21 36Z" fill="currentColor"/><path d="M28 22L32 32L28 37L24 32Z" fill="#133146"/></symbol>
+<symbol id="sprint" viewBox="0 0 48 48"><path d="M7 32L24 8L41 32L24 23Z" fill="currentColor"/><path d="M17 31V37M24 29V43M31 31V37" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol>
+<symbol id="arrowDown" viewBox="0 0 48 48"><path d="M8 9L24 21L40 9L24 30Z M8 23L24 34L40 23L24 44Z" fill="currentColor"/></symbol>
+<symbol id="speaker" viewBox="0 0 32 32"><path d="M4 12H10L17 6V26L10 20H4Z" fill="currentColor"/><path d="M21 11Q25 16 21 21 M24.5 7Q32 16 24.5 25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="quiet" viewBox="0 0 32 32"><path d="M4 12H10L17 6V26L10 20H4Z" fill="currentColor"/><path d="M21 12L29 20M29 12L21 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 32 32"><rect x="7" y="5" width="6.3" height="22" rx="2" fill="currentColor"/><rect x="18.7" y="5" width="6.3" height="22" rx="2" fill="currentColor"/></symbol>
+</svg>
+<main id="world" aria-label="ShotKilled Sky District">
+<canvas id="surface" tabindex="0" aria-label="Playable 3D city. Move with WASD, jump repeatedly or hold Space to fly."></canvas>
+<div id="overlay" hidden>
+<div id="cinema" hidden>
+ <button type="button" id="skipFilm"><i></i><span id="skipText"></span></button>
+ <div id="caption" dir="auto" role="status" aria-atomic="true" hidden><b id="voiceName"></b><span id="line"></span></div>
+</div>
+<div id="glory" hidden role="status" dir="auto"><i></i><b id="reward"></b></div>
+<div id="navigator" hidden>
+ <select id="courseList"></select><span id="courseDest" dir="auto" hidden></span>
+ <button id="courseSeek" type="button"></button>
+ <button id="courseExit" type="button" hidden></button>
+ <button id="courseHome" type="button" hidden><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 15L16 5l11 10M8 14v11h5v-7h6v7h5V14"/><path d="M1.5 20A15 15 0 0 0 16 30a15 15 0 0 0 14.5-10" opacity=".55"/></g></svg></button>
+</div>
+<button id="courseAction" dir="auto" type="button" hidden></button>
+<div id="crossfade" aria-hidden="true" hidden></div>
+<div id="guidance" hidden dir="auto" role="status" aria-atomic="true"></div>
+<div id="instrument">
+ <div id="radar"><canvas id="mini" width="256" height="256"></canvas><i>N</i></div>
+ <div id="readout"><strong id="state">AETHER</strong><div class="info"><span id="alt">76</span><small>M</small><span class="rule"></span><span id="speed">0</span><small>KM/H</small></div></div>
+</div>
+<div class="top-right"><div id="location">LARKSPUR 07</div><div class="top-actions">
+ <button type="button" id="swap" class="disc" aria-label="Switch to Butterfly Kiss" hidden>
+  <svg viewBox="0 0 36 36" aria-hidden="true">
+   <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6a16 16 0 0 1 21 1l-4 .5m3.8-.5-.3-4M28 30a16 16 0 0 1-21-1l4-.5m-3.8.5.3 4"/></g>
+   <path class="butterfly" fill="currentColor" d="M17 17C15 12 9 8 5 9c-1 5 2 9 7 10-5 1-4 7-1 8 3 1 5-3 6-6l1 5 1-5c1 3 3 7 6 6 3-1 4-7-1-8 5-1 8-5 7-10-4-1-10 3-12 8l-1-3Z"/>
+   <g class="staff" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="12" r="4"/><path d="M10 27l10-11m-3-4a7 7 0 0 0 7 7"/></g>
+  </svg>
+ </button>
+ <button type="button" id="audio" class="disc" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 32 32"><use id="soundIcon" href="#quiet"/></svg></button>
+ <button type="button" id="pause" class="disc" aria-label="Pause"><svg viewBox="0 0 32 32"><use href="#pauseIcon"/></svg></button>
+</div></div>
+<div id="notice" role="status"></div>
+<div id="bearings" aria-hidden="true"></div>
+<button id="chapter" type="button" hidden><strong id="order" dir="auto"></strong><span id="counts" dir="auto"></span><span id="hint" dir="auto"></span></button>
+<span id="ephemeral" role="status" hidden></span>
+<div id="usePanel" hidden dir="auto"><button id="useMain" type="button" hidden></button><button id="usePrev" type="button" hidden></button><span id="accessHint" role="status" hidden></span></div>
+<div id="joystick" aria-label="Move"><span id="thumb"></span></div>
+<div id="flightButtons">
+ <button type="button" class="disc surfPad" id="surfBurst" aria-label="Cosmic speed"><svg viewBox="0 0 60 40" fill="none" aria-hidden="true"><path d="M5 32 25 16l-4 9zm8-22 17 4-8 4zM39 1l3.5 11.5L56 16l-13 5-6 13-3-12-11-3 12-5Z" fill="currentColor"/><path d="m11 38 16-9M4 18l11-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="surfBurstLabel">COSMIC</span></button>
+ <button type="button" class="disc surfPad" id="surfJump" aria-label="Jump. Hold to flip"><svg viewBox="0 0 56 42" fill="none" aria-hidden="true"><path d="M11 32a18 18 0 1 1 27 2" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M31 38l5-16 13 15ZM9 22l9 11 5-16 7 7 2-17-16 9 6-.3-4 10Z" fill="currentColor"/></svg><span id="surfJumpLabel">JUMP</span></button>
+ <button type="button" class="disc" id="rapid" aria-label="Hold for rapid fire"><svg viewBox="0 0 52 42" fill="currentColor" aria-hidden="true"><path d="M4 35L9 13L15 5L18 16L11 35Z M19 40L25 10L31 1L34 12L26 40Z M34 35L39 16L45 8L48 18L41 35Z"/></svg><span id="rapidLabel" aria-hidden="true">RAPID</span></button>
+       <button type="button" class="disc" id="nova" aria-label="Charge and release Nova"><svg viewBox="0 0 52 52" fill="none"><path d="M26 2L31 17L48 11L35 25L50 33L32 32L26 50L21 34L4 41L17 26L2 19L20 20Z" fill="currentColor"/><path d="M26 15L35 27L26 37L17 26Z" fill="#331b54"/><path d="M26 20L30 26L26 32L22 26Z" fill="#c7fcff"/></svg><span id="fireLabel" aria-hidden="true">FIRE</span></button>
+ <button type="button" class="disc" id="climb" aria-label="Rise on the koi" hidden><svg viewBox="0 0 48 48"><path fill="currentColor" d="M8 39L24 27L40 39L24 18Z M8 25L24 14L40 25L24 4Z"/></svg></button>
+ <button type="button" class="disc" id="boost" aria-label="Sprint or dash"><svg viewBox="0 0 48 48"><use href="#sprint"/></svg></button>
+ <button type="button" class="disc" id="lift" aria-label="Tap to jump. Hold to fly."><svg viewBox="0 0 56 56"><use href="#glide"/></svg></button>
+ <button type="button" class="disc" id="dive" aria-label="Hold to dive"><svg viewBox="0 0 48 48"><use href="#arrowDown"/></svg></button>
+</div>
+<div id="silk" hidden><div id="waveLine"><b id="wLabel"></b><i></i><span id="wScore"></span><i></i><span id="wRange"></span></div><div id="snag" role="status" dir="auto"></div></div>
+<div id="sight" aria-hidden="true" hidden><span></span><i></i><b id="power"></b></div>
+<div id="tip" dir="auto"></div>
+</div>
+<section id="pilotLobby" role="dialog" aria-modal="true" aria-labelledby="pickTitle" tabindex="-1" hidden>
+ <header class="bayHeader">
+  <div class="bayBrand" dir="ltr">
+   <svg viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M2 31 24 4l22 27-22-11z" stroke="currentColor" stroke-width="4" stroke-linejoin="bevel"/><path d="m13 39 11-13 11 13" stroke="#fff" stroke-width="4"/></svg>
+   <span>SHOTKILLED</span>
+  </div>
+  <button type="button" id="bayLang">
+   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+   <span id="bayLocale" lang="ar">العربية</span>
+  </button>
+ </header>
+ <h1 class="bayTitle" dir="ltr" aria-label="Sky District"><span>SKY</span> <strong>DISTRICT</strong></h1>
+ <div class="bayControls">
+  <h2 id="pickTitle">Choose your pilot</h2>
+  <div id="roster" role="group" aria-labelledby="pickTitle">
+   <button id="pickSera" type="button" aria-pressed="true">
+    <svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+     <path d="M23 5a26 26 0 0 0 0 50m14 0A26 26 0 0 0 37 5M18 16a18 18 0 0 0 0 28m24-28a18 18 0 0 1 0 28"/>
+     <path d="m30 14 11 16-11 16-11-16z"/><path d="m30 24 4 6-4 6-4-6z" fill="currentColor" stroke="none"/>
+    </svg>
+    <span id="seraName">Sera</span><i aria-hidden="true"></i>
+   </button>
+   <button id="pickLyra" type="button" aria-pressed="false">
+    <svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+     <path d="m30 25 9-12 18-6-7 19-12 5 9 4 3 15-14-6-6-12-6 12-14 6 3-15 9-4-12-5L3 7l18 6z"/>
+     <path d="m4 8 18 17 8 7 8-7L56 8M23 5l7 12 7-12M30 39v15"/>
+    </svg>
+    <span id="lyraName">Lyra</span><i aria-hidden="true"></i>
+   </button>
+  </div>
+  <p id="bayStatus" role="status" aria-live="polite"></p>
+  <button type="button" id="beginFlight">
+   <span id="flightLabel">Play</span>
+   <svg viewBox="0 0 40 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 12h33M24 2l11 10-11 10"/></svg>
+  </button>
+ </div>
+</section>
+<div class="cover" id="load">
+ <div class="loader"><img src="./mark.svg" width="76" height="76" alt=""><div class="credit">SHOTKILLED</div><h1>SKY DISTRICT</h1><p id="loading">Loading Larkspur</p><progress id="bar" value="7" max="100"></progress><button id="retry" hidden>Reload</button></div>
+</div>
+<div class="cover" id="menu" hidden>
+ <section role="dialog" aria-labelledby="menuTitle" aria-modal="true" id="dialog">
+ <div class="menuTop"><div class="credit">SHOTKILLED &nbsp; / &nbsp; SKY DISTRICT <small dir="ltr">1.5.0</small></div><button id="lang" type="button">عربي</button></div>
+ <h2 id="menuTitle">Paused</h2>
+ <p id="help"></p>
+ <details id="campaignLog" hidden></details>
+ <div id="pilotChoice" class="option" role="group" aria-labelledby="pilotLabel">
+  <span id="pilotLabel">Pilot</span>
+  <div class="pilots"><button type="button" id="mainPilot" aria-pressed="true">Sera</button><button type="button" id="secondPilot" aria-pressed="false">Lyra</button></div>
+  <span id="pilotStatus" role="status" hidden></span>
+ </div>
+ <div class="option"><label id="sensitivityLabel" for="sensitivity">Look sensitivity</label><input id="sensitivity" type="range" min=".35" max="2.4" step=".05" value="1"></div>
+ <div class="option"><span id="qualityLabel">Graphics</span><button type="button" id="quality">Auto</button></div>
+ <div class="ports"><button id="recover" type="button">Summit</button><button id="plaza" type="button">Plaza</button></div>
+ <div class="continueBar"><button type="button" id="newGame" aria-haspopup="dialog">New Game</button>
+ <button type="button" id="resume">Resume</button></div>
+ </section>
+ <section id="newGameDialog" role="alertdialog" aria-labelledby="restartTitle" aria-describedby="restartInfo" aria-modal="true" hidden>
+  <div class="credit">SHOTKILLED &nbsp; / &nbsp; SKY DISTRICT</div>
+  <h2 id="restartTitle">Start a new game?</h2>
+  <p id="restartInfo"></p><p id="restartError" role="alert" hidden></p>
+  <div class="continueBar"><button type="button" id="cancelGame">Cancel</button>
+   <button type="button" id="startOver">Start over</button></div>
+ </section>
+</div>
+<noscript>JavaScript and WebGL 2 are required to fly through this district.</noscript>
+</main>
+<script type="module" src="./game.js?build=150-pilot"></script>
+</body>
+</html>
