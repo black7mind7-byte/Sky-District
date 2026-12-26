@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/6a8e41a1-a44c-4185-b3e3-ddb2b757f498
 
 ### Second gameplay preview (20 seconds)
 
-[![Watch the 20-second Sky District preview](media/SkyDistrict_Second_Preview.jpg)](https://black7mind7-byte.github.io/Sky-District/media/SkyDistrict_Second_Preview_EN_Revised.mp4)
+https://github.com/user-attachments/assets/f4504b9a-9cf0-47c6-9d5d-517673e22329
 
 ## Play
 [Play in your browser](https://black7mind7-byte.github.io/Sky-District/)
