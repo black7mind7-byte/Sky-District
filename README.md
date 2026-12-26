@@ -2,6 +2,14 @@
 
 Sky District for web and Windows. Work on the game was done using Astra 6.3.
 
+## Screenshots
+
+![Lyra in Sky District](SkyDistrict_Lyra.png)
+
+![Sera in Sky District](SkyDistrict_Sera.png)
+
+![Sky District gameplay storyboard](New-Shots.jpg)
+
 ## Gameplay Trailer
 [Watch the gameplay trailer (1080p)](https://black7mind7-byte.github.io/Sky-District/SkyDistrict_Trailer_1080p.mp4)
 
