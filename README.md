@@ -26,6 +26,8 @@ https://github.com/user-attachments/assets/6a8e41a1-a44c-4185-b3e3-ddb2b757f498
 ## Play
 [Play in your browser](https://black7mind7-byte.github.io/Sky-District/)
 
+[Visit the official Sky District website](https://sky-district-official-c5c16f24.base44.app/)
+
 [Download for Windows](https://github.com/black7mind7-byte/Sky-District/releases/latest) — download and run Sky.District.exe to install.
 
 ## How to Play
